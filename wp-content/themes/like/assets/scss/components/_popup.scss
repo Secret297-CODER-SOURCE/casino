@@ -1,0 +1,125 @@
+.like-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+
+    &--visible {
+        display: flex;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.598);
+        backdrop-filter: blur( 2px );
+    }
+
+    &__box {
+        position: relative;
+        z-index: 1;
+        width: min( 520px, 92vw );
+        
+        color: #fff;
+        // box-shadow: 0 24px 60px rgba( 0, 0, 0, .5 );
+
+        border: 1px solid rgb(51, 65, 85);
+        background-color: rgb(15, 23, 42);
+        max-height: 100dvh;
+        max-width: 550px;
+        border-radius: 16px;
+        padding: 1.5rem;
+    }
+
+    &__inner {
+        background: #1a1a2e center / cover no-repeat;
+        border-radius: 8px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 20px;
+        padding: 40px 36px;
+
+        background-image: var( --like-popup-bg-mobile, var( --like-popup-bg ) );
+
+        @media ( min-width: 961px ) {
+            background-image: var( --like-popup-bg, var( --like-popup-bg-mobile ) );
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        background: none;
+        border: none;
+        color: inherit;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: .7;
+        transition: opacity .2s;
+
+        &:hover { opacity: 1; }
+    }
+
+    &__heading {
+        margin: 0 0 1rem;
+        padding-right: 1.4rem;
+        color: rgb(248, 250, 252);
+        line-height: 36px;
+        font-weight: 600;
+        font-size: 28px;
+    }
+
+    &__title {
+        margin: 0 0 12px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    &__desc {
+        margin: 0 0 20px;
+        font-size: .95rem;
+        opacity: .85;
+        line-height: 1.6;
+    }
+
+    &__bottom {
+        margin-top: 1.25rem;
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        flex-direction: column-reverse;
+
+        @media ( min-width: 961px ) {
+            flex-direction: row;
+        }
+    }
+
+    .wp-block-button__link {
+        // display: inline-block;
+        // padding: 12px 28px;
+        // border-radius: 6px;
+        // background: #e63946;
+        // color: #fff;
+        // font-weight: 600;
+        // text-decoration: none;
+        transition: filter .2s;
+        text-transform: uppercase;
+        font-size: 14px;
+
+        &--close {
+            color: rgb(248, 250, 252);
+            background-color: rgb(30, 41, 59);
+
+            &:hover {
+                background-color: rgb(51, 65, 85);
+            }
+        }
+
+        &:hover { filter: brightness( 1.1 ); }
+    }
+}

@@ -1,0 +1,32 @@
+<!-- wp:group {
+  "align":"full",
+  "className":"t1-topbar",
+  "backgroundColor":"header-bg",
+  "layout":{"type":"default"}
+} -->
+<div class="wp-block-group alignfull t1-topbar">
+    <!-- wp:group {"className":"t1-topbar__inner","layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"center","flexWrap":"nowrap"}} -->
+    <div class="wp-block-group t1-topbar__inner">
+        <!-- wp:group {"className":"t1-topbar__left","layout":{"type":"flex","verticalAlignment":"center","flexWrap":"nowrap"}} -->
+        <div class="wp-block-group t1-topbar__left">
+            <div class="wp-block-button t1-sidebar-toggle t1-mobile-toggle">
+                <button class="wp-block-button__link wp-element-button" type="button" aria-label="Open menu">
+                    <span class="t1-toggle-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <!-- /wp:group -->
+        <!-- wp:group {"className":"t1-topbar__right","layout":{"type":"flex","justifyContent":"right","verticalAlignment":"center","flexWrap":"nowrap"}} -->
+        <div class="wp-block-group t1-topbar__right">
+            <!-- wp:t1/classic-header-menu /-->
+        </div>
+        <!-- /wp:group -->
+    </div>
+    <!-- /wp:group -->
+</div>
+<!-- /wp:group -->

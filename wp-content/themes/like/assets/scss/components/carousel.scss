@@ -1,0 +1,187 @@
+/* ---------- wrapper ---------- */
+
+.like-carousel {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ---------- track ---------- */
+
+.like-carousel__track {
+    display: flex;
+    transition: transform .5s cubic-bezier(.77,0,.18,1);
+}
+
+/* ---------- slide ---------- */
+
+.like-carousel__slide {
+    position: relative;
+    flex: 0 0 100%;
+}
+
+/* ---------- images ---------- */
+
+.like-carousel__image {
+    margin: 0 !important;
+}
+
+.like-carousel__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* mobile */
+
+.like-carousel__image--desktop {
+    display: none;
+}
+
+.like-carousel__image--mobile {
+    display: block;
+}
+
+/* ---------- overlay ---------- */
+
+.like-carousel__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;   /* center vertically */
+    align-items: center;       /* center horizontally */
+
+    text-align: center;
+
+    gap: 20px;
+
+    padding: 44px;
+
+    color: #fff;
+}
+
+.like-carousel__title {
+    font-size: clamp(24px, 5vw, 28px);
+    line-height: 1.3;
+    margin: 0;
+    max-width: 320px;
+}
+
+.like-carousel__cta .wp-block-button__link {
+    font-size: clamp(14px, 4vw, 18px);
+    padding: clamp(12px, 3vw, 16px) clamp(24px, 6vw, 32px);
+}
+
+.like-carousel__cta {
+    align-self: center;
+}
+
+/* ---------- dots ---------- */
+
+.like-carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+
+    margin-top: 12px;
+    margin-bottom: 30px;
+}
+
+.like-carousel__dot {
+    width: 28px;
+    height: 6px;
+    border-radius: 3px;
+    border: none;
+    background: rgba(255,255,255,.4);
+    cursor: pointer;
+}
+
+.like-carousel__dot.is-active {
+    background: #fff;
+}
+
+/* ---------- arrows ---------- */
+
+.like-carousel__arrow {
+    display: none;
+}
+
+/* ---------- desktop ---------- */
+
+@media (min-width:768px){
+
+    .like-carousel__slide {
+        min-height: 500px;
+    }
+
+    .like-carousel__image img {
+        height: 500px;
+        object-fit: cover;
+    }
+
+    .like-carousel__image--desktop {
+        display: block;
+    }
+
+    .like-carousel__image--mobile {
+        display: none;
+    }
+
+    .like-carousel__overlay {
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: left;
+
+        padding: 80px;
+    }
+
+    .like-carousel__title {
+        font-size: 36px;
+        line-height: 44px;
+        max-width: 420px;
+    }
+
+    .like-carousel__cta {
+        align-self: flex-start;
+    }
+
+    /* arrows */
+
+    .like-carousel__arrow {
+        display: flex;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 30;
+
+        width: 44px;
+        height: 44px;
+
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 50%;
+
+        background: rgba(0,0,0,.4);
+        color: #fff;
+
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .like-carousel__arrow--prev {
+        left: 20px;
+    }
+
+    .like-carousel__arrow--next {
+        right: 20px;
+    }
+
+    .like-carousel__arrow:hover {
+        background: rgba(0,0,0,.7);
+    }
+
+}
